@@ -662,9 +662,7 @@ html, button, input, textarea, select { font-variant-ligatures: no-contextual; }
   border-right: 1px solid var(--line); display: flex; flex-direction: column;
   align-items: center; padding: 22px 0; gap: 16px; z-index: 40; background: var(--paper);
 }
-.spine__mark { width: 30px; height: 30px; flex: none; }
-.spine__mark rect { fill: var(--ink); }
-.spine__mark path { stroke: var(--gold); }
+.spine__logo { width: 30px; height: 30px; flex: none; }
 .spine__word { writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: .34em;
   text-transform: uppercase; font: 500 10px/1 ui-monospace, monospace; color: var(--ink-faint); }
 .spine__rule { flex: 1; width: 1px; background: var(--line); }
@@ -791,15 +789,11 @@ def build_html(packages):
         '<title>moonzip — API reference</title>\n'
         '<meta name="description" content="The full public interface of moonzip, '
         'generated from each package. One format per package.">\n'
-        '<link rel="icon" href="data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' '
-        'viewBox=\'0 0 32 32\'><rect width=\'32\' height=\'32\' fill=\'%23191C1B\'/>'
-        '<path d=\'M6 10h20M6 16h14M6 22h20\' stroke=\'%23C99A2E\' stroke-width=\'3\'/></svg>">\n'
+        '<link rel="icon" href="assets/logo.svg" type="image/svg+xml">\n'
         '<style>' + PAGE_CSS + SCROLLBAR_CSS + '</style>\n'
         '<script type="module" src="scrollbar.js"></script>\n</head>\n<body>\n'
         '<nav class="spine" aria-label="Site">\n'
-        '<svg class="spine__mark" viewBox="0 0 32 32" aria-hidden="true">'
-        '<rect width="32" height="32"></rect>'
-        '<path d="M6 10h20M6 16h14M6 22h20" fill="none" stroke-width="3"></path></svg>\n'
+        '<svg class="spine__logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="7" y="9" width="50" height="48" rx="9" fill="#345745"/><path d="M16 9h32a9 9 0 0 1 9 9v2H7v-2a9 9 0 0 1 9-9Z" fill="#4b7560"/><rect x="32" y="37.5" width="3" height="2" rx=".7" fill="#c9a227"/><rect x="29" y="40.2" width="3" height="2" rx=".7" fill="#c9a227"/><rect x="32" y="42.9" width="3" height="2" rx=".7" fill="#c9a227"/><rect x="29" y="45.6" width="3" height="2" rx=".7" fill="#c9a227"/><rect x="32" y="48.3" width="3" height="2" rx=".7" fill="#c9a227"/><rect x="29" y="51.0" width="3" height="2" rx=".7" fill="#c9a227"/><rect x="32" y="53.7" width="3" height="2" rx=".7" fill="#c9a227"/><rect x="28" y="20" width="8" height="9" rx="2.4" fill="#c9a227"/><rect x="29.6" y="28" width="4.8" height="9" rx="2.4" fill="none" stroke="#c9a227" stroke-width="2"/><rect x="30.5" y="22.2" width="3" height="3.6" rx="1" fill="#8a6614"/></svg>\n'
         '<span class="spine__word">moonzip</span>\n'
         '<span class="spine__rule"></span>\n'
         '<a class="spine__gh" href="__GH__" title="GitHub" aria-label="GitHub">'
