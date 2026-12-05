@@ -5,6 +5,7 @@
 /// Compress the bytes with the named codec, returning the compressed bytes.
 /// The four the page offers: raw DEFLATE, the gzip and zlib containers, and
 /// brotli. The page hands this a `Uint8Array` and takes one back.
+#export_name("compress")
 pub fn compress(bytes : Array[Byte], format : String) -> Array[Byte] {
   let view = Bytes::from_array(bytes).exact_view()
   match format {
@@ -19,6 +20,7 @@ pub fn compress(bytes : Array[Byte], format : String) -> Array[Byte] {
 /// Read the bytes back with the named codec. A body that does not carry the
 /// format, or that does not pass its checksum, comes back as an empty array —
 /// the page shows that as "not identical" rather than crashing.
+#export_name("decompress")
 pub fn decompress(bytes : Array[Byte], format : String) -> Array[Byte] {
   let view = Bytes::from_array(bytes).exact_view()
   match format {

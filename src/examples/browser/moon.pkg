@@ -10,5 +10,7 @@ import {
 }
 
 options(
-  link: { "js": { "exports": [ "compress", "decompress" ], "format": "esm" } },
+  link: { "js": { "format": "esm" } },
 )
+
+pkgtype(kind: "foreign_library")

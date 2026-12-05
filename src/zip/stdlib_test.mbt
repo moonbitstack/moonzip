@@ -41,13 +41,13 @@ test "our zip64 archive opens in the standard library" {
 /// come back as they went in.
 test "the standard library's zip archive reads back" {
   let sa = @szip.Archive::Archive()
-  sa.add("a.txt", b"one", compression=@szip.Compression::Store)
-  sa.add(
+  sa.insert("a.txt", b"one", compression=@szip.Compression::Store)
+  sa.insert(
     "dir/b.txt",
     b"two two two two two two two two",
     compression=@szip.Compression::Deflate,
   )
-  sa.add("empty", b"")
+  sa.insert("empty", b"")
   let bytes = @szip.write(sa)
   let back = @zip.unzip(bytes[:])
   assert_eq(back.length(), 3)
