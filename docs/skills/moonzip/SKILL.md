@@ -125,3 +125,6 @@ let members = @sevenz.un7z_from(file)             // `file` implements RandomAcc
 - `Writer::finish` may be called once; a stream that is not finished is truncated.
 - The streaming reader hands back what it decoded so far, which may be empty for
   several pushes: a symbol can straddle a chunk boundary.
+- Built-in codecs (`deflate`, `gzip`, `zlib`, `zstd`, `lz4`, `brotli`, `snappy`) expose
+  `codec` implementing `@moonzip.Compressor` and `@moonzip.Decompressor`, and
+  `@moonzip.Registry` lets callers swap or register custom codecs uniformly.

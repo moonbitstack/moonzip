@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub let codec : Codec
+
 pub fn deflate(BytesView, level? : Int32, window? : Int32, chain? : Int32, blocks? : Blocks, strategy? : Strategy) -> Bytes
 
 pub fn inflate(BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused
@@ -24,6 +26,11 @@ pub(all) enum Blocks {
 pub fn Blocks::equal(Self, Self) -> Bool
 pub fn Blocks::not_equal(Self, Self) -> Bool
 pub fn Blocks::to_repr(Self) -> @debug.Repr
+
+pub(all) struct Codec {
+}
+pub impl @moonzip.Compressor for Codec
+pub impl @moonzip.Decompressor for Codec
 
 type Reader
 pub fn Reader::done(Self) -> Bool

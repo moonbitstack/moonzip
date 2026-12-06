@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub let codec : Codec
+
 pub fn frame(BytesView, level? : Int32) -> Bytes
 
 pub fn lz4(BytesView, level? : Int32) -> Bytes
@@ -19,6 +21,11 @@ pub fn xxh32(BytesView, seed? : UInt32) -> UInt32
 // Errors
 
 // Types and methods
+pub(all) struct Codec {
+}
+pub impl @moonzip.Compressor for Codec
+pub impl @moonzip.Decompressor for Codec
+
 type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(checksum? : Bool, limit? : Int32) -> Self

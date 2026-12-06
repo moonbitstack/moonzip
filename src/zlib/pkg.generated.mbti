@@ -9,6 +9,8 @@ import {
 // Values
 pub fn adler32(BytesView) -> UInt32
 
+pub let codec : Codec
+
 pub fn unzlib(BytesView, checksum? : Bool, limit? : Int32) -> Bytes raise @moonzip.Refused
 
 pub fn zlib(BytesView, level? : Int32, window? : Int32, chain? : Int32, strategy? : @deflate.Strategy) -> Bytes
@@ -16,6 +18,11 @@ pub fn zlib(BytesView, level? : Int32, window? : Int32, chain? : Int32, strategy
 // Errors
 
 // Types and methods
+pub(all) struct Codec {
+}
+pub impl @moonzip.Compressor for Codec
+pub impl @moonzip.Decompressor for Codec
+
 type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(checksum? : Bool, limit? : Int32) -> Self

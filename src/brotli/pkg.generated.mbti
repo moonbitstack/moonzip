@@ -8,11 +8,18 @@ import {
 // Values
 pub fn brotli(BytesView, window? : Int32, quality? : Int32) -> Bytes
 
+pub let codec : Codec
+
 pub fn unbrotli(BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused
 
 // Errors
 
 // Types and methods
+pub(all) struct Codec {
+}
+pub impl @moonzip.Compressor for Codec
+pub impl @moonzip.Decompressor for Codec
+
 type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(limit? : Int32) -> Self

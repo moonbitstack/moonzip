@@ -56,6 +56,27 @@ pub fn Crc::finish(Self) -> UInt32
 pub fn Crc::new() -> Self
 pub fn Crc::push(Self, BytesView) -> Unit
 
+pub struct Registry {
+  // private fields
+}
+pub fn Registry::compress(Self, String, BytesView) -> Bytes raise Refused
+pub fn Registry::decompress(Self, String, BytesView, limit? : Int32) -> Bytes raise Refused
+pub fn Registry::has_compressor(Self, String) -> Bool
+pub fn Registry::has_decompressor(Self, String) -> Bool
+pub fn Registry::new() -> Self
+pub fn[C : Compressor + Decompressor] Registry::register(Self, C) -> Unit
+pub fn Registry::register_compressor(Self, &Compressor) -> Unit
+pub fn Registry::register_decompressor(Self, &Decompressor) -> Unit
+
 // Type aliases
 
 // Traits
+pub(open) trait Compressor {
+  fn name(Self) -> String
+  fn compress(Self, BytesView) -> Bytes raise Refused
+}
+
+pub(open) trait Decompressor {
+  fn name(Self) -> String
+  fn decompress(Self, BytesView, limit~ : Int32) -> Bytes raise Refused
+}
