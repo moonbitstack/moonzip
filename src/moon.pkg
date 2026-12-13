@@ -3,4 +3,10 @@
 import {
   "moonbitstack/mooncrypt/sum/adler32",
   "moonbitstack/mooncrypt/sum/crc32",
+  "moonbitstack/moonglob",
+  "moonbitstack/moonward",
 }
+
+import {
+  "moonbitstack/moonward",
+} for "test"

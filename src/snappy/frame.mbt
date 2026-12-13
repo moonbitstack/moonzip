@@ -165,8 +165,5 @@ fn le32(out : Array[Byte], value : UInt32) -> Unit {
 
 ///|
 fn read32(data : BytesView, at : Int32) -> UInt32 {
-  data[at].to_uint() |
-  (data[at + 1].to_uint() << 8) |
-  (data[at + 2].to_uint() << 16) |
-  (data[at + 3].to_uint() << 24)
+  @fixed.read_u32(data, at~, order=@fixed.Little).unwrap_or(0U)
 }

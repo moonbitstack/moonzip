@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/mooncrypt/sum/adler32",
   "moonbitstack/mooncrypt/sum/crc32",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -15,6 +16,8 @@ pub fn crc32(BytesView) -> UInt32
 pub fn crc32c(BytesView) -> UInt32
 
 pub fn mask_crc32c(UInt32) -> UInt32
+
+pub fn safe_entry_path(StringView, StringView) -> String raise Refused
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -28,11 +31,13 @@ pub(all) suberror Refused {
   TooBig(limit~ : Int32)
 }
 pub fn Refused::equal(Self, Self) -> Bool
+pub fn Refused::error_class(Self) -> @moonward.ErrorClass
 pub fn Refused::not_equal(Self, Self) -> Bool
 pub fn Refused::output(Self, &Logger) -> Unit
 pub fn Refused::to_repr(Self) -> @debug.Repr
 pub fn Refused::to_string(Self) -> String
 pub impl Show for Refused
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 pub(all) struct Adler {
@@ -63,10 +68,16 @@ pub fn Registry::compress(Self, String, BytesView) -> Bytes raise Refused
 pub fn Registry::decompress(Self, String, BytesView, limit? : Int32) -> Bytes raise Refused
 pub fn Registry::has_compressor(Self, String) -> Bool
 pub fn Registry::has_decompressor(Self, String) -> Bool
+pub fn Registry::has_stream_compressor(Self, String) -> Bool
+pub fn Registry::has_stream_decompressor(Self, String) -> Bool
 pub fn Registry::new() -> Self
+pub fn Registry::open_compressor(Self, String) -> &StreamCompressor raise Refused
+pub fn Registry::open_decompressor(Self, String, limit? : Int32) -> &StreamDecompressor raise Refused
 pub fn[C : Compressor + Decompressor] Registry::register(Self, C) -> Unit
 pub fn Registry::register_compressor(Self, &Compressor) -> Unit
 pub fn Registry::register_decompressor(Self, &Decompressor) -> Unit
+pub fn Registry::register_stream_compressor(Self, String, () -> &StreamCompressor) -> Unit
+pub fn Registry::register_stream_decompressor(Self, String, (Int32) -> &StreamDecompressor) -> Unit
 
 // Type aliases
 
@@ -79,4 +90,17 @@ pub(open) trait Compressor {
 pub(open) trait Decompressor {
   fn name(Self) -> String
   fn decompress(Self, BytesView, limit~ : Int32) -> Bytes raise Refused
+}
+
+pub(open) trait StreamCompressor {
+  fn name(Self) -> String
+  fn push(Self, BytesView) -> Bytes raise Refused
+  fn flush(Self) -> Bytes raise Refused
+  fn finish(Self) -> Bytes raise Refused
+}
+
+pub(open) trait StreamDecompressor {
+  fn name(Self) -> String
+  fn push(Self, BytesView) -> Bytes raise Refused
+  fn finish(Self) -> Bytes raise Refused
 }

@@ -40,6 +40,7 @@ pub fn Reader::new(limit? : Int32, window? : Int32) -> Self
 pub fn Reader::push(Self, BytesView) -> Bytes raise @moonzip.Refused
 pub fn Reader::reset(Self) -> Unit
 pub fn Reader::rest(Self) -> Bytes
+pub impl @moonzip.StreamDecompressor for Reader
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Strategy {
@@ -56,6 +57,7 @@ pub fn Writer::flush(Self) -> Bytes raise @moonzip.Refused
 pub fn Writer::new(level? : Int32, window? : Int32, chain? : Int32, blocks? : Blocks, strategy? : Strategy, limit? : Int32) -> Self
 pub fn Writer::push(Self, BytesView) -> Bytes raise @moonzip.Refused
 pub fn Writer::reset(Self) -> Unit
+pub impl @moonzip.StreamCompressor for Writer
 
 // Type aliases
 

@@ -59,3 +59,19 @@ pub impl Show for Refused with fn output(self, logger) {
       logger.write_string("output passed its \{limit}-byte bound")
   }
 }
+
+///|
+pub impl @moonward.ErrorClassified for Refused with fn error_class(self) {
+  match self {
+    TooBig(_) => @moonward.Exceeded
+    Truncated(_)
+    | Header(_)
+    | Code(_)
+    | Distance(_)
+    | Checksum(_)
+    | Length(_) => @moonward.Refused
+  }
+}
+
+///|
+pub extend Refused with @moonward.ErrorClassified::{error_class}
