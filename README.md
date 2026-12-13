@@ -806,6 +806,10 @@ The vocabulary is shared and fixed: `Refused` with its offset for every failure,
 default a caller may want to change and `?` for one that changes behaviour rather
 than size.
 
+## Streaming & safety
+
+`StreamCompressor` and `StreamDecompressor` provide incremental chunked compression/decompression via `Registry`, `ErrorClassified` maps codec failures (`TooBig` → `Exceeded`, malformed input → `Refused`), and `safe_entry_path` guards archive extraction against path traversal via `moonglob.jail_resolve`.
+
 ## Install
 
 ```bash
