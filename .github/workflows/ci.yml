@@ -123,3 +123,23 @@ jobs:
       # finding out from a reader.
       - name: the documentation pages hold together
         run: python3 scripts/check_docs.py
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: stream conformance against Python stdlib
+        run: |
+          moon update
+          moon run src/examples/vectors --target native | python3 scripts/conformance.py

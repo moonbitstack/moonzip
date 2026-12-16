@@ -816,6 +816,10 @@ than size.
 moon add moonbitstack/moonzip
 ```
 
+## Conformance
+
+Compressed streams emitted by `src/examples/vectors` are verified round-trip against Python's reference `zlib`/`bz2`/`lzma`/`zipfile` decoders (`scripts/conformance.py`) in the parallel `conformance` CI job.
+
 ## Licence
 
 Apache-2.0.
