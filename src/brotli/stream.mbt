@@ -252,7 +252,7 @@ fn Reader::attempt(self : Reader) -> Bytes raise @moonzip.Refused {
   // A meta-block that ended the stream produces nothing and says so.
   let made = Bytes::from_array(dec.out)
   if self.limit >= 0 && self.produced + made.length() > self.limit {
-    raise @moonzip.TooBig(limit=self.limit)
+    raise @moonzip.Exceeded(limit=self.limit)
   }
   self.bit_at = dec.bits.pos
   self.max_backward = dec.max_backward

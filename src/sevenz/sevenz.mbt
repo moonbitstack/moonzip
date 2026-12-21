@@ -312,7 +312,7 @@ fn assemble(
     next_payload += 1
     total += body.length()
     if limit >= 0 && total > limit {
-      raise @moonzip.TooBig(limit~)
+      raise @moonzip.Exceeded(limit~)
     }
     out.push({
       name: file.name,
@@ -410,7 +410,7 @@ fn decode_streams(
         total += piece.length()
       }
       if total > limit {
-        raise @moonzip.TooBig(limit~)
+        raise @moonzip.Exceeded(limit~)
       }
     }
   }

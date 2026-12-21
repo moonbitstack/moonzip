@@ -423,7 +423,7 @@ pub fn Writer::new(
 /// The bytes come back a block at a time, and each is measured against the
 /// budget before the next block is even parsed — so a large body and a tight
 /// `limit` stop at the block that crosses it, without the rest of the input being
-/// expanded first. Over the budget raises `TooBig`.
+/// expanded first. Over the budget raises `Exceeded`.
 pub fn Writer::push(
   self : Writer,
   data : BytesView,
@@ -451,7 +451,7 @@ pub fn Writer::push(
     let made = self.bw.take()
     self.produced += made.length()
     if self.limit >= 0 && self.produced > self.limit {
-      raise @moonzip.TooBig(limit=self.limit)
+      raise @moonzip.Exceeded(limit=self.limit)
     }
     for b in made {
       out.push(b)
@@ -479,7 +479,7 @@ fn Writer::retain(self : Writer) -> Unit {
 /// pushed afterwards.
 ///
 /// The bytes handed back are measured against the budget; over it raises
-/// `TooBig`.
+/// `Exceeded`.
 pub fn Writer::finish(self : Writer) -> Bytes raise @moonzip.Refused {
   if !self.closed {
     self.closed = true
@@ -499,7 +499,7 @@ pub fn Writer::finish(self : Writer) -> Bytes raise @moonzip.Refused {
   let made = self.bw.finish()
   self.produced += made.length()
   if self.limit >= 0 && self.produced > self.limit {
-    raise @moonzip.TooBig(limit=self.limit)
+    raise @moonzip.Exceeded(limit=self.limit)
   }
   made
 }
@@ -517,7 +517,7 @@ pub fn Writer::finish(self : Writer) -> Bytes raise @moonzip.Refused {
 /// messages — calls `reset` after this.
 ///
 /// The bytes handed back are measured against the budget; over it raises
-/// `TooBig`.
+/// `Exceeded`.
 pub fn Writer::flush(self : Writer) -> Bytes raise @moonzip.Refused {
   guard !self.closed else { abort("deflate: the writer is finished") }
   if self.buf.length() > self.from {
@@ -543,7 +543,7 @@ pub fn Writer::flush(self : Writer) -> Bytes raise @moonzip.Refused {
   let made = self.bw.take()
   self.produced += made.length()
   if self.limit >= 0 && self.produced > self.limit {
-    raise @moonzip.TooBig(limit=self.limit)
+    raise @moonzip.Exceeded(limit=self.limit)
   }
   made
 }
@@ -1636,7 +1636,7 @@ fn Reader::take(self : Reader) -> Bytes {
 /// handling input from elsewhere says how much it is prepared to hold.
 fn Reader::push_out(self : Reader, byte : Byte) -> Unit raise @moonzip.Refused {
   if self.limit >= 0 && self.total() >= self.limit {
-    raise @moonzip.TooBig(limit=self.limit)
+    raise @moonzip.Exceeded(limit=self.limit)
   }
   self.grow(1)
   self.out.unsafe_set(self.produced, byte)
@@ -1840,7 +1840,7 @@ fn Reader::decode(self : Reader) -> Unit raise @moonzip.Refused {
         let took = self.br.take_bytes(self.out, self.produced, self.stored_left)
         self.produced = self.produced + took
         if self.limit >= 0 && self.total() > self.limit {
-          raise @moonzip.TooBig(limit=self.limit)
+          raise @moonzip.Exceeded(limit=self.limit)
         }
         self.stored_left -= took
         if took == 0 && self.stored_left > 0 {

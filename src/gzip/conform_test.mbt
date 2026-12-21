@@ -282,18 +282,18 @@ test "inflate can be bounded" {
   assert_true(bomb.length() < 1000)
   assert_eq(@deflate.inflate(bomb[:]).length(), 70000)
   try @deflate.inflate(bomb[:], limit=1000) |> ignore catch {
-    e => assert_eq(e, TooBig(limit=1000))
+    e => assert_eq(e, Exceeded(limit=1000))
   } noraise {
     _ => fail("seventy kilobytes passed a limit of one thousand")
   }
   // The bound reaches the containers too.
   try @gzip.gunzip(@gzip.gzip(sample(6)[:])[:], limit=1000) |> ignore catch {
-    e => assert_eq(e, TooBig(limit=1000))
+    e => assert_eq(e, Exceeded(limit=1000))
   } noraise {
     _ => fail("the bound did not reach gunzip")
   }
   try @zlib.unzlib(@zlib.zlib(sample(6)[:])[:], limit=1000) |> ignore catch {
-    e => assert_eq(e, TooBig(limit=1000))
+    e => assert_eq(e, Exceeded(limit=1000))
   } noraise {
     _ => fail("the bound did not reach unzlib")
   }

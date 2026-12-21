@@ -175,5 +175,5 @@ test "gzip streaming refuses to expand past its bound" {
   } catch {
     e => Some(e)
   }
-  assert_eq(error, Some(@moonzip.TooBig(limit=100)))
+  assert_eq(error, Some(@moonzip.Exceeded(limit=100)))
 }

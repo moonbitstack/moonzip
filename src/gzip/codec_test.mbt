@@ -12,7 +12,7 @@ test "gzip codec satisfies Compressor and Decompressor through Registry" {
     ignore(reg.decompress("gzip", packed[:], limit=4))
     false
   } catch {
-    @moonzip.Refused::TooBig(..) => true
+    @moonzip.Refused::Exceeded(..) => true
     _ => false
   }
   assert_true(too_big)

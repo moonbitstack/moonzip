@@ -26,7 +26,7 @@ pub(all) suberror Refused {
   /// The output passed the bound the caller set. A compressed stream says
   /// nothing about how far it expands, so a reader handling input from
   /// elsewhere says how much it is prepared to hold.
-  TooBig(limit~ : Int32)
+  Exceeded(limit~ : Int32)
 }
 
 ///|
@@ -55,7 +55,7 @@ pub impl Show for Refused with fn output(self, logger) {
       logger.write_string("checksum \{got} does not match \{want}")
     Length(want~, got~) =>
       logger.write_string("length \{got} does not match the header's \{want}")
-    TooBig(limit~) =>
+    Exceeded(limit~) =>
       logger.write_string("output passed its \{limit}-byte bound")
   }
 }
@@ -63,7 +63,7 @@ pub impl Show for Refused with fn output(self, logger) {
 ///|
 pub impl @moonward.ErrorClassified for Refused with fn error_class(self) {
   match self {
-    TooBig(_) => @moonward.Exceeded
+    Exceeded(_) => @moonward.Exceeded
     Truncated(_)
     | Header(_)
     | Code(_)

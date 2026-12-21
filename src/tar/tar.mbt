@@ -449,7 +449,7 @@ fn scan(
       raise @moonzip.Truncated(at=body_at)
     }
     if bound >= 0 && body_len > bound {
-      raise @moonzip.TooBig(limit=bound)
+      raise @moonzip.Exceeded(limit=bound)
     }
     let body = archive[body_at:body_at + body_len]
     let padded = (block - body_len % block) % block

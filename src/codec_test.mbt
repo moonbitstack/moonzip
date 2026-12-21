@@ -25,7 +25,7 @@ impl @moonzip.Decompressor for XorCodec with fn name(_self) {
 ///|
 impl @moonzip.Decompressor for XorCodec with fn decompress(self, input, limit~) {
   if input.length() > limit {
-    raise @moonzip.Refused::TooBig(limit~)
+    raise @moonzip.Refused::Exceeded(limit~)
   }
   Bytes::makei(input.length(), fn(i) { input[i] ^ self.key })
 }
@@ -44,7 +44,7 @@ test "registry registers diy codec and enforces limit" {
     ignore(reg.decompress("xor", packed[:], limit=4))
     false
   } catch {
-    @moonzip.Refused::TooBig(..) => true
+    @moonzip.Refused::Exceeded(..) => true
     _ => false
   }
   assert_true(too_big)
@@ -91,7 +91,7 @@ impl @moonzip.StreamDecompressor for XorUnstream with fn name(_self) {
 impl @moonzip.StreamDecompressor for XorUnstream with fn push(self, input) {
   self.seen += input.length()
   if self.seen > self.limit {
-    raise @moonzip.Refused::TooBig(limit=self.limit)
+    raise @moonzip.Refused::Exceeded(limit=self.limit)
   }
   Bytes::makei(input.length(), i => input[i] ^ self.key)
 }
@@ -102,9 +102,9 @@ impl @moonzip.StreamDecompressor for XorUnstream with fn finish(_self) {
 }
 
 ///|
-test "ErrorClassified maps TooBig to Exceeded and format errors to Refused" {
+test "ErrorClassified maps Exceeded to Exceeded and format errors to Refused" {
   assert_eq(
-    @moonward.ErrorClassified::error_class(@moonzip.Refused::TooBig(limit=10)),
+    @moonward.ErrorClassified::error_class(@moonzip.Refused::Exceeded(limit=10)),
     @moonward.Exceeded,
   )
   assert_eq(
@@ -150,7 +150,7 @@ test "Registry streaming factories and safe_entry_path guard traversal" {
     ignore(bounded.push(c1))
     false
   } catch {
-    @moonzip.Refused::TooBig(limit=4) => true
+    @moonzip.Refused::Exceeded(limit=4) => true
     _ => false
   }
   assert_true(hit_limit)

@@ -88,7 +88,7 @@ pub fn unzstd(data : BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused 
       out.push(b)
     }
     if bound >= 0 && out.length() > bound {
-      raise @moonzip.TooBig(limit=bound)
+      raise @moonzip.Exceeded(limit=bound)
     }
   }
   Bytes::from_array(out)
@@ -225,7 +225,7 @@ fn one_frame(
       )
     }
     if limit >= 0 && frame.out.length() > limit {
-      raise @moonzip.TooBig(limit~)
+      raise @moonzip.Exceeded(limit~)
     }
   }
   if content_size > 0L && frame.out.length().to_int64() != content_size {

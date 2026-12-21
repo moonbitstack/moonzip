@@ -125,7 +125,7 @@ test "the output bound is enforced" {
     let _ = @brotli.unbrotli(packed, limit=100)
     fail("a 5000-byte body came back through a 100-byte bound")
   } catch {
-    @moonzip.TooBig(_) => ()
+    @moonzip.Exceeded(_) => ()
     e => fail("wrong refusal: \{e}")
   }
 }

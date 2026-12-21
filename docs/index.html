@@ -518,7 +518,7 @@ r.finish()      <span class="tok-c">→ the rest, and the trailer is checked her
         stands on its own. The window is 256 bytes to 32 KiB — eight to fifteen
         bits, the permessage-deflate range — and a writer given a
         <code>limit</code> refuses the block that would cross it with
-        <code>TooBig</code>, rather than expanding the whole input first.
+        <code>Exceeded</code>, rather than expanding the whole input first.
       </p>
     </div>
 
@@ -589,7 +589,7 @@ r.finish()      <span class="tok-c">→ the rest, and the trailer is checked her
         <tr><td class="mono">root</td><td class="mono">mask_crc32c</td><td class="mono">(UInt32) → UInt32</td><td>The mask Snappy puts on a CRC before a frame carries it.</td></tr>
         <tr><td class="mono">deflate</td><td class="mono">deflate</td><td class="mono">(BytesView, level~=6, window~=32768, chain?, blocks~=Auto, strategy?) → Bytes</td><td><code>Blocks</code> is <code>Auto</code>, <code>Fixed</code>, <code>Dynamic</code> or <code>Stored</code>; <code>strategy</code> is <code>Greedy</code> (the default, byte for byte what it has always written) or <code>LongMatch</code>, a harder parse that writes fewer bytes on a body that repeats at more than one period.</td></tr>
         <tr><td class="mono">deflate</td><td class="mono">inflate</td><td class="mono">(BytesView, limit?) → Bytes raise</td><td><code>Refused</code> carries the byte offset it gave up at.</td></tr>
-        <tr><td class="mono">deflate</td><td class="mono">Writer · Reader</td><td class="mono">new(level~=6, window~=32768, chain?, blocks~=Auto, strategy~=Greedy, limit?) · new(window~=32768, limit?) · push → finish · flush · reset</td><td>The streaming pair the containers are built on. <code>window</code> is 256 to 32768 bytes; <code>flush</code> ends a message with <code>Z_SYNC_FLUSH</code> and keeps the window, <code>reset</code> drops it; a writer given <code>limit</code> refuses the block that would cross it with <code>TooBig</code>.</td></tr>
+        <tr><td class="mono">deflate</td><td class="mono">Writer · Reader</td><td class="mono">new(level~=6, window~=32768, chain?, blocks~=Auto, strategy~=Greedy, limit?) · new(window~=32768, limit?) · push → finish · flush · reset</td><td>The streaming pair the containers are built on. <code>window</code> is 256 to 32768 bytes; <code>flush</code> ends a message with <code>Z_SYNC_FLUSH</code> and keeps the window, <code>reset</code> drops it; a writer given <code>limit</code> refuses the block that would cross it with <code>Exceeded</code>.</td></tr>
         <tr><td class="mono">gzip</td><td class="mono">gzip · gunzip</td><td class="mono">(BytesView, level~=6, window~=32768, chain?, strategy?, mtime~=0, name?, comment?, os~=255) → Bytes</td><td>mtime is zero so the same input gives the same bytes; <code>strategy</code> reaches the DEFLATE writer inside.</td></tr>
         <tr><td class="mono">gzip</td><td class="mono">Writer · Reader</td><td class="mono">new(level~=6, window~=32768, chain?, limit?, mtime~=0, name?, comment?, os~=255, blocks~=Auto, strategy~=Greedy) · new(checksum~=true, length~=true, header_crc~=true, limit?)</td><td>Checks default on; a caller recovering a broken transfer turns them off. <code>window</code> and <code>strategy</code> reach the DEFLATE writer inside; <code>limit</code> bounds the output.</td></tr>
         <tr><td class="mono">zlib</td><td class="mono">zlib · unzlib</td><td class="mono">(BytesView, level~=6, window~=32768, chain?, strategy?) → Bytes</td><td>The window goes in the header, so a reader learns it before it starts; <code>strategy</code> reaches the DEFLATE writer inside.</td></tr>
@@ -626,7 +626,7 @@ r.finish()      <span class="tok-c">→ the rest, and the trailer is checked her
   Distance(at~ : Int32)                    <span class="tok-c">// a back-reference before the start</span>
   Checksum(want~ : UInt32, got~ : UInt32)
   Length(want~ : UInt32, got~ : Int32)
-  TooBig(limit~ : Int32)                   <span class="tok-c">// the caller's own bound</span>
+  Exceeded(limit~ : Int32)                   <span class="tok-c">// the caller's own bound</span>
 }</pre>
     </div>
   </div>

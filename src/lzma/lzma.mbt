@@ -261,7 +261,7 @@ pub fn Decoder::feed(
   let from = self.position()
   while want < 0 || self.position() - from < want {
     if self.limit >= 0 && self.position() >= self.limit {
-      raise @moonzip.TooBig(limit=self.limit)
+      raise @moonzip.Exceeded(limit=self.limit)
     }
     if self.step(rc) {
       break

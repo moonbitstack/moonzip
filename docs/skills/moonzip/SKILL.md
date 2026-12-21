@@ -45,7 +45,7 @@ gigabyte.
 <!-- nocheck -->
 ```moonbit
 let back = @deflate.inflate(raw[:], limit=4 << 20) catch {
-  @moonzip.TooBig(_) => bail_out()
+  @moonzip.Exceeded(_) => bail_out()
   e => raise e
 }
 ```
@@ -90,7 +90,7 @@ let text = reader.flush(message_bytes)            // one message, window kept
 ```
 
 A streaming writer may also be given a budget: `Writer::new(limit=...)` makes
-`push` refuse the message that would take the output past it, raising `TooBig`,
+`push` refuse the message that would take the output past it, raising `Exceeded`,
 instead of expanding the whole input first. The reader's `limit` is the separate
 decompression-bomb bound.
 

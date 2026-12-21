@@ -103,7 +103,7 @@ pub fn unsnappy(
       }
       guard at + length <= n else { raise @moonzip.Truncated(at~) }
       if out.length() + length > bound {
-        raise @moonzip.TooBig(limit=bound)
+        raise @moonzip.Exceeded(limit=bound)
       }
       for i in 0..<length {
         out.push(data[at + i])
@@ -137,7 +137,7 @@ pub fn unsnappy(
         raise @moonzip.Distance(at~)
       }
       if out.length() + length > bound {
-        raise @moonzip.TooBig(limit=bound)
+        raise @moonzip.Exceeded(limit=bound)
       }
       let start = out.length() - distance
       for i in 0..<length {

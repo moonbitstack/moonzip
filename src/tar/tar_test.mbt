@@ -112,7 +112,7 @@ test "a member past the bound is refused" {
   } catch {
     e => Some(e)
   }
-  assert_eq(error, Some(@moonzip.TooBig(limit=1024)))
+  assert_eq(error, Some(@moonzip.Exceeded(limit=1024)))
 }
 
 ///|

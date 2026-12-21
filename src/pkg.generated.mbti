@@ -28,7 +28,7 @@ pub(all) suberror Refused {
   Distance(at~ : Int32)
   Checksum(want~ : UInt32, got~ : UInt32)
   Length(want~ : UInt32, got~ : Int32)
-  TooBig(limit~ : Int32)
+  Exceeded(limit~ : Int32)
 }
 pub fn Refused::equal(Self, Self) -> Bool
 pub fn Refused::error_class(Self) -> @moonward.ErrorClass

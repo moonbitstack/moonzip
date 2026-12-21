@@ -296,7 +296,7 @@ pub fn Reader::push(
       let made = if verbatim { block.to_owned() } else { unlz4(block) }
       self.total += made.length()
       if self.limit >= 0 && self.total > self.limit {
-        raise @moonzip.TooBig(limit=self.limit)
+        raise @moonzip.Exceeded(limit=self.limit)
       }
       self.sum.push(made[:])
       for b in made {

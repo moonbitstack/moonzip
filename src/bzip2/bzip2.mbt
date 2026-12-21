@@ -41,7 +41,7 @@ fn marker(bits : Bits) -> Int32? raise @moonzip.Refused {
 ///
 /// `limit` is how much output the caller is prepared to hold; a compressed stream
 /// says nothing about how far it expands, so a reader of untrusted input should
-/// say. Past it, `TooBig` rather than an allocation.
+/// say. Past it, `Exceeded` rather than an allocation.
 ///
 /// ```moonbit nocheck
 /// let plain = @bzip2.bunzip2(packed[:])
@@ -123,7 +123,7 @@ fn decode_all(bits : Bits, limit : Int32) -> Bytes raise @moonzip.Refused {
     }
     let (block, stamp) = read_block(bits, level)
     if limit >= 0 && out.length() + block.length() > limit {
-      raise @moonzip.TooBig(limit~)
+      raise @moonzip.Exceeded(limit~)
     }
     // The combined checksum is each block's own, rotated one bit and xored in, so
     // a block that is out of order or missing shows up at the end as well as at

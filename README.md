@@ -234,7 +234,7 @@ that leans on a window that was dropped is refused rather than guessed at.
 
 The writer honours a budget of its own. `Writer::new(limit=...)` sets how much
 output the stream may produce; `push` emits blocks until the next one would cross
-the limit and then refuses with `TooBig`, so a caller that hands over a large body
+the limit and then refuses with `Exceeded`, so a caller that hands over a large body
 and a tight budget stops at the block that overflows instead of expanding the
 whole input first. The reader's `limit` is a separate, output-side bound.
 
@@ -808,7 +808,7 @@ than size.
 
 ## Streaming & safety
 
-`StreamCompressor` and `StreamDecompressor` provide incremental chunked compression/decompression via `Registry`, `ErrorClassified` maps codec failures (`TooBig` → `Exceeded`, malformed input → `Refused`), and `safe_entry_path` guards archive extraction against path traversal via `moonglob.jail_resolve`.
+`StreamCompressor` and `StreamDecompressor` provide incremental chunked compression/decompression via `Registry`, `ErrorClassified` maps codec failures (`Exceeded` → `Exceeded`, malformed input → `Refused`), and `safe_entry_path` guards archive extraction against path traversal via `moonglob.jail_resolve`.
 
 ## Install
 

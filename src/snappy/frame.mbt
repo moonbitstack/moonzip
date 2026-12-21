@@ -120,7 +120,7 @@ pub fn unframe(
           body[4:].to_owned()
         }
         if bound >= 0 && out.length() + made.length() > bound {
-          raise @moonzip.TooBig(limit=bound)
+          raise @moonzip.Exceeded(limit=bound)
         }
         if checksum {
           let got = @moonzip.mask_crc32c(@moonzip.crc32c(made[:]))

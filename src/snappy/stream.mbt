@@ -210,7 +210,7 @@ pub fn Reader::push(
       }
       self.total += made.length()
       if self.limit >= 0 && self.total > self.limit {
-        raise @moonzip.TooBig(limit=self.limit)
+        raise @moonzip.Exceeded(limit=self.limit)
       }
       if self.checksum {
         let got = @moonzip.mask_crc32c(@moonzip.crc32c(made[:]))

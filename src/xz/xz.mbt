@@ -318,7 +318,7 @@ pub fn unxz(data : BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused {
     match limit {
       Some(bound) =>
         if made.0.length() > bound {
-          raise @moonzip.TooBig(limit=bound)
+          raise @moonzip.Exceeded(limit=bound)
         }
       None => ()
     }

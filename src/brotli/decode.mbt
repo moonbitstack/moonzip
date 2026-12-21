@@ -206,7 +206,7 @@ fn Dec::new(data : BytesView, limit : Int32) -> Dec {
 ///|
 fn Dec::push(self : Dec, byte : Byte) -> Unit raise @moonzip.Refused {
   if self.out.length() >= self.limit {
-    raise @moonzip.TooBig(limit=self.limit)
+    raise @moonzip.Exceeded(limit=self.limit)
   }
   self.out.push(byte)
 }
@@ -480,7 +480,7 @@ fn Dec::copy(
       raise @moonzip.Distance(at=size)
     }
     if size + length + 32 > self.limit {
-      raise @moonzip.TooBig(limit=self.limit)
+      raise @moonzip.Exceeded(limit=self.limit)
     }
     dictionary_word(distance, reach, length, self.out)
     self.last += rewind

@@ -635,7 +635,7 @@ pub fn Reader::finish(self : Reader) -> Bytes raise @moonzip.Refused {
     raise @moonzip.Truncated(at=self.pending.length())
   }
   if self.limit >= 0 && self.total > self.limit {
-    raise @moonzip.TooBig(limit=self.limit)
+    raise @moonzip.Exceeded(limit=self.limit)
   }
   tail
 }

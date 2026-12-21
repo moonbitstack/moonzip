@@ -500,7 +500,7 @@ gunzip    -> 184000 bytes, matches: true</pre>
       connection negotiates for context takeover. The window is a parameter both
       ends agree on — eight to fifteen bits, 256 bytes to 32 KiB — and a writer may
       also be given an output budget: <code>push</code> refuses the message that
-      would cross it, raising <code>TooBig</code>, rather than expanding the whole
+      would cross it, raising <code>Exceeded</code>, rather than expanding the whole
       input first.
     </p>
 

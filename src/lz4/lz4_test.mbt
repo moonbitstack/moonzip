@@ -125,7 +125,7 @@ test "an lz4 block past the bound is refused" {
   } catch {
     e => Some(e)
   }
-  assert_eq(error, Some(@moonzip.TooBig(limit=1000)))
+  assert_eq(error, Some(@moonzip.Exceeded(limit=1000)))
 }
 
 ///|

@@ -198,7 +198,7 @@ test "the streaming reader is bounded" {
     reader.finish() |> ignore
     false
   } catch {
-    @moonzip.TooBig(limit=_) => true
+    @moonzip.Exceeded(limit=_) => true
     _ => false
   }
   assert_true(refused)

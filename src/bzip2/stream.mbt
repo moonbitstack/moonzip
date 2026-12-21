@@ -292,7 +292,7 @@ pub fn Reader::push(
       break
     }
     if self.limit >= 0 && out.length() + block.length() > self.limit {
-      raise @moonzip.TooBig(limit=self.limit)
+      raise @moonzip.Exceeded(limit=self.limit)
     }
     self.combined = ((self.combined << 1) | (self.combined >> 31)) ^ stamp
     self.settle(bits)

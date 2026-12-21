@@ -100,7 +100,7 @@ pub fn unlz4(data : BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused {
     }
     guard at + literals <= n else { raise @moonzip.Truncated(at~) }
     if bound >= 0 && out.length() + literals > bound {
-      raise @moonzip.TooBig(limit=bound)
+      raise @moonzip.Exceeded(limit=bound)
     }
     for i in 0..<literals {
       out.push(data[at + i])
@@ -127,7 +127,7 @@ pub fn unlz4(data : BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused {
     }
     length += 4
     if bound >= 0 && out.length() + length > bound {
-      raise @moonzip.TooBig(limit=bound)
+      raise @moonzip.Exceeded(limit=bound)
     }
     let start = out.length() - distance
     for i in 0..<length {

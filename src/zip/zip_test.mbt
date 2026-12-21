@@ -130,13 +130,13 @@ test "expanding can be bounded" {
   assert_true(archive.length() < 1000)
   assert_eq(@zip.unzip(archive[:])[0].data.length(), 50000)
   try @zip.unzip(archive[:], limit=1000) |> ignore catch {
-    e => assert_eq(e, @moonzip.TooBig(limit=1000))
+    e => assert_eq(e, @moonzip.Exceeded(limit=1000))
   } noraise {
     _ => fail("fifty kilobytes passed a limit of one thousand")
   }
   // The bound reaches the single-entry reader too.
   try @zip.entry(archive[:], "big.bin", limit=1000) |> ignore catch {
-    e => assert_eq(e, @moonzip.TooBig(limit=1000))
+    e => assert_eq(e, @moonzip.Exceeded(limit=1000))
   } noraise {
     _ => fail("the bound did not reach the single-entry reader")
   }

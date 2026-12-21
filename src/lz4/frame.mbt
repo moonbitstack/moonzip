@@ -151,7 +151,7 @@ pub fn unframe(
       let block = data[at:at + length]
       let made = if verbatim { block.to_owned() } else { unlz4(block, limit?) }
       if bound >= 0 && out.length() + made.length() > bound {
-        raise @moonzip.TooBig(limit=bound)
+        raise @moonzip.Exceeded(limit=bound)
       }
       for b in made {
         out.push(b)
