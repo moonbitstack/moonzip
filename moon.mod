@@ -1,6 +1,6 @@
 name = "moonbitstack/moonzip"
 
-version = "0.6.0"
+version = "0.7.0"
 
 readme = "README.md"
 
@@ -37,7 +37,9 @@ keywords = [
   "permessage-deflate",
   "websocket",
   "context-takeover",
-  "moonbit",
+  "flate2",
+  "zstd-rs",
+  "libarchive",
 ]
 
 description = "Compression and archives for MoonBit, one format per package."

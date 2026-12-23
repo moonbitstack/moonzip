@@ -1,0 +1,3 @@
+predicate valid_window_bits(bits : Int) {
+  bits >= 9 && bits <= 24
+}
