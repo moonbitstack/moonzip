@@ -360,7 +360,12 @@ fn directory(archive : BytesView) -> Array[Listed] raise @moonzip.Refused {
     if packed == 0xFFFFFFFFL || unpacked == 0xFFFFFFFFL || offset == 0xFFFFFFFFL {
       // The field carries only the values whose four-byte home is a sentinel,
       // in the order the specification lists them.
-      let wide = widen(extra)
+      let wide = widen(
+        extra,
+        want_unpacked=unpacked == 0xFFFFFFFFL,
+        want_packed=packed == 0xFFFFFFFFL,
+        want_offset=offset == 0xFFFFFFFFL,
+      )
       if unpacked == 0xFFFFFFFFL {
         match wide.unpacked {
           Some(v) => unpacked = v

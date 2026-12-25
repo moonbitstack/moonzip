@@ -3,6 +3,7 @@ package "moonbitstack/moonzip/zip"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonvar/slice",
   "moonbitstack/moonzip",
 }
 
@@ -42,6 +43,12 @@ pub fn zipcrypt_encrypt(BytesView, String, String, Int64, Byte) -> Bytes
 // Errors
 
 // Types and methods
+type Archive
+pub fn Archive::entry(Self, String, limit? : Int32, codecs? : ArrayView[&Codec], password? : String) -> Entry? raise @moonzip.Refused
+pub fn Archive::length(Self) -> Int32
+pub fn Archive::names(Self) -> Array[String]
+pub fn Archive::open(&@slice.ByteSource) -> Self raise @moonzip.Refused
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Entry {
   name : String

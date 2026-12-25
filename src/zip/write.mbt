@@ -74,7 +74,12 @@ priv struct Widened {
 /// The values in it are positional and only the ones whose four-byte
 /// counterpart is the sentinel are present, so the caller says which it is
 /// looking for and they are taken in the order the specification lays down.
-fn widen(extra : BytesView) -> Widened raise @moonzip.Refused {
+fn widen(
+  extra : BytesView,
+  want_unpacked~ : Bool = true,
+  want_packed~ : Bool = true,
+  want_offset~ : Bool = true,
+) -> Widened raise @moonzip.Refused {
   let mut at = 0
   while at + 4 <= extra.length() {
     let id = read16(extra, at)
@@ -88,16 +93,17 @@ fn widen(extra : BytesView) -> Widened raise @moonzip.Refused {
       let mut unpacked : Int64? = None
       let mut packed : Int64? = None
       let mut offset : Int64? = None
-      for want in [0, 1, 2] {
-        if step + 8 <= body.length() {
-          let value = read64(body, step)
-          step += 8
-          match want {
-            0 => unpacked = Some(value)
-            1 => packed = Some(value)
-            _ => offset = Some(value)
-          }
-        }
+      if want_unpacked && step + 8 <= body.length() {
+        unpacked = Some(read64(body, step))
+        step += 8
+      }
+      if want_packed && step + 8 <= body.length() {
+        packed = Some(read64(body, step))
+        step += 8
+      }
+      if want_offset && step + 8 <= body.length() {
+        offset = Some(read64(body, step))
+        step += 8
       }
       return { unpacked, packed, offset, }
     }
