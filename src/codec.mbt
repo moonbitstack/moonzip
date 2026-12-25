@@ -34,11 +34,11 @@ pub(open) trait StreamDecompressor {
 
 ///|
 /// Registry of named compressors and decompressors for DIY codec extensions.
-pub struct Registry {
-  priv compressors : Map[String, &Compressor]
-  priv decompressors : Map[String, &Decompressor]
-  priv stream_compressors : Map[String, () -> &StreamCompressor]
-  priv stream_decompressors : Map[String, (Int32) -> &StreamDecompressor]
+struct Registry {
+  compressors : Map[String, &Compressor]
+  decompressors : Map[String, &Decompressor]
+  stream_compressors : Map[String, () -> &StreamCompressor]
+  stream_decompressors : Map[String, (Int32) -> &StreamDecompressor]
 }
 
 ///|

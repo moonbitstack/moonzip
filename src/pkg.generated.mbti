@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonzip"
 
 import {
@@ -61,9 +61,7 @@ pub fn Crc::finish(Self) -> UInt32
 pub fn Crc::new() -> Self
 pub fn Crc::push(Self, BytesView) -> Unit
 
-pub struct Registry {
-  // private fields
-}
+type Registry
 pub fn Registry::compress(Self, String, BytesView) -> Bytes raise Refused
 pub fn Registry::decompress(Self, String, BytesView, limit? : Int32) -> Bytes raise Refused
 pub fn Registry::has_compressor(Self, String) -> Bool

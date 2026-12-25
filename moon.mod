@@ -1,6 +1,6 @@
 name = "moonbitstack/moonzip"
 
-version = "0.7.0"
+version = "0.7.1"
 
 readme = "README.md"
 
@@ -45,11 +45,11 @@ keywords = [
 description = "Compression and archives for MoonBit, one format per package."
 
 import {
-  "moonbitstack/moonbase@0.6.0",
-  "moonbitstack/mooncrypt@0.5.5",
-  "moonbitstack/moonglob@0.1.1",
-  "moonbitstack/moonvar@0.3.5",
-  "moonbitstack/moonward@0.3.6",
+  "moonbitstack/moonbase@0.7.0",
+  "moonbitstack/mooncrypt@0.7.1",
+  "moonbitstack/moonglob@0.2.0",
+  "moonbitstack/moonvar@0.4.0",
+  "moonbitstack/moonward@0.4.1",
 }
 
 source = "src"
