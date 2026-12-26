@@ -1,6 +1,6 @@
 name = "moonbitstack/moonzip"
 
-version = "0.8.0"
+version = "0.8.1"
 
 readme = "README.md"
 
@@ -49,7 +49,7 @@ import {
   "moonbitstack/mooncrypt@0.8.0",
   "moonbitstack/moonglob@0.3.0",
   "moonbitstack/moonvar@0.5.0",
-  "moonbitstack/moonward@0.4.1",
+  "moonbitstack/moonward@0.4.2",
 }
 
 source = "src"
