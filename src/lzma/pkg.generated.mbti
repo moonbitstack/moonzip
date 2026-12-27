@@ -8,6 +8,8 @@ import {
 // Values
 pub let chunk_size : Int32
 
+pub let codec : Codec
+
 pub fn decoded_dict(Int32) -> Int32
 
 pub fn dict_code(Int32) -> Int32
@@ -29,6 +31,11 @@ pub fn unlzma2(BytesView, Int32, Decoder) -> (Bytes, Int32) raise @moonzip.Refus
 // Errors
 
 // Types and methods
+pub(all) struct Codec {
+}
+pub impl @moonzip.Compressor for Codec
+pub impl @moonzip.Decompressor for Codec
+
 type Decoder
 pub fn Decoder::append(Self, BytesView) -> Unit
 pub fn Decoder::feed(Self, BytesView, Int32) -> Int32 raise @moonzip.Refused
@@ -44,11 +51,13 @@ type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(limit? : Int32) -> Self
 pub fn Reader::push(Self, BytesView) -> Bytes raise @moonzip.Refused
+pub impl @moonzip.StreamDecompressor for Reader
 
 type Writer
 pub fn Writer::finish(Self) -> Bytes
 pub fn Writer::new(level? : Int32, header? : Bool) -> Self
 pub fn Writer::push(Self, BytesView) -> Bytes
+pub impl @moonzip.StreamCompressor for Writer
 
 // Type aliases
 

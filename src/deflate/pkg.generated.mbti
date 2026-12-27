@@ -46,6 +46,7 @@ pub impl @moonzip.StreamDecompressor for Reader
 pub(all) enum Strategy {
   Greedy
   LongMatch
+  Optimal
 }
 pub fn Strategy::equal(Self, Self) -> Bool
 pub fn Strategy::not_equal(Self, Self) -> Bool

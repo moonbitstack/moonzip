@@ -437,7 +437,10 @@ def render_params(params):
     rows = []
     for p in params:
         if p["kind"] == "lab":
-            note = "labelled, default <code>%s</code>" % esc(p["default"])
+            if p["default"] is None:
+                note = "labelled, required"
+            else:
+                note = "labelled, default <code>%s</code>" % esc(p["default"])
         elif p["kind"] == "opt":
             note = "labelled, optional"
         else:

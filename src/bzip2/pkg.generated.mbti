@@ -10,18 +10,27 @@ pub fn bunzip2(BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused
 
 pub fn bzip2(BytesView, level? : Int32) -> Bytes
 
+pub let codec : Codec
+
 // Errors
 
 // Types and methods
+pub(all) struct Codec {
+}
+pub impl @moonzip.Compressor for Codec
+pub impl @moonzip.Decompressor for Codec
+
 type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(checksum? : Bool, limit? : Int32) -> Self
 pub fn Reader::push(Self, BytesView) -> Bytes raise @moonzip.Refused
+pub impl @moonzip.StreamDecompressor for Reader
 
 type Writer
 pub fn Writer::finish(Self) -> Bytes
 pub fn Writer::new(level? : Int32) -> Self
 pub fn Writer::push(Self, BytesView) -> Bytes
+pub impl @moonzip.StreamCompressor for Writer
 
 // Type aliases
 

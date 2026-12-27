@@ -5,6 +5,8 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/mooncrypt/sum/adler32",
   "moonbitstack/mooncrypt/sum/crc32",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonvar/slice",
   "moonbitstack/moonward",
 }
 
@@ -17,7 +19,17 @@ pub fn crc32c(BytesView) -> UInt32
 
 pub fn mask_crc32c(UInt32) -> UInt32
 
+pub fn push_into(&StreamDecompressor, BytesView, @slice.MutByteSlice, limit~ : Int64) -> (Int32, Int32) raise Refused
+
 pub fn safe_entry_path(StringView, StringView) -> String raise Refused
+
+pub fn xxh32(BytesView, seed? : UInt32) -> UInt32
+
+pub fn xxh3_128(BytesView, seed? : UInt64, secret? : BytesView) -> @slice.Words128
+
+pub fn xxh3_64(BytesView, seed? : UInt64, secret? : BytesView) -> UInt64
+
+pub fn xxh64(BytesView, seed? : UInt64) -> UInt64
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -61,6 +73,29 @@ pub fn Crc::finish(Self) -> UInt32
 pub fn Crc::new() -> Self
 pub fn Crc::push(Self, BytesView) -> Unit
 
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_bytes : Int64
+  max_ratio : Int32
+  max_entries : Int32
+}
+pub fn Limits::archive() -> Self
+pub fn Limits::default() -> Self
+pub fn Limits::resolve(base? : Self, max_bytes? : Int64, max_ratio? : Int32, max_entries? : Int32, preset? : Self) -> Self
+pub fn Limits::strict() -> Self
+pub impl @moonknob.Mergeable for Limits
+
+pub struct Quota {
+  limits : Limits
+  mut out_bytes : Int64
+  mut in_bytes : Int64
+  mut entries : Int32
+}
+pub fn Quota::new(limits? : Limits) -> Self
+pub fn Quota::remaining(Self) -> Int64
+pub fn Quota::spend(Self, Int64, in_delta? : Int64) -> Unit raise Refused
+pub fn Quota::take_entry(Self) -> Unit raise Refused
+
 type Registry
 pub fn Registry::compress(Self, String, BytesView) -> Bytes raise Refused
 pub fn Registry::decompress(Self, String, BytesView, limit? : Int32) -> Bytes raise Refused
@@ -76,6 +111,48 @@ pub fn Registry::register_compressor(Self, &Compressor) -> Unit
 pub fn Registry::register_decompressor(Self, &Decompressor) -> Unit
 pub fn Registry::register_stream_compressor(Self, String, () -> &StreamCompressor) -> Unit
 pub fn Registry::register_stream_decompressor(Self, String, (Int32) -> &StreamDecompressor) -> Unit
+
+pub struct Xxh3 {
+  seed : UInt64
+  secret : Bytes
+  acc : FixedArray[UInt64]
+  buf : FixedArray[Byte]
+  mut buf_len : Int32
+  mut total : UInt64
+  mut nb_stripes_so_far : Int32
+}
+pub fn Xxh3::finish128(Self) -> @slice.Words128
+pub fn Xxh3::finish64(Self) -> UInt64
+pub fn Xxh3::new(seed? : UInt64, secret? : BytesView) -> Self
+pub fn Xxh3::push(Self, BytesView) -> Unit
+
+pub struct Xxh32 {
+  seed : UInt32
+  mut v1 : UInt32
+  mut v2 : UInt32
+  mut v3 : UInt32
+  mut v4 : UInt32
+  mut total : UInt64
+  buf : FixedArray[Byte]
+  mut buf_len : Int32
+}
+pub fn Xxh32::finish(Self) -> UInt32
+pub fn Xxh32::new(seed? : UInt32) -> Self
+pub fn Xxh32::push(Self, BytesView) -> Unit
+
+pub struct Xxh64 {
+  seed : UInt64
+  mut v1 : UInt64
+  mut v2 : UInt64
+  mut v3 : UInt64
+  mut v4 : UInt64
+  mut total : UInt64
+  buf : FixedArray[Byte]
+  mut buf_len : Int32
+}
+pub fn Xxh64::finish(Self) -> UInt64
+pub fn Xxh64::new(seed? : UInt64) -> Self
+pub fn Xxh64::push(Self, BytesView) -> Unit
 
 // Type aliases
 

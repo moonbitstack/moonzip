@@ -1,3 +1,11 @@
 predicate valid_window_bits(bits : Int) {
   bits >= 9 && bits <= 24
 }
+
+predicate non_negative_quota(rem : Int64) {
+  rem >= 0L
+}
+
+predicate valid_interval(start : Int64, stop : Int64) {
+  start >= 0L && stop >= start
+}

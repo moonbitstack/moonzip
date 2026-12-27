@@ -4,9 +4,17 @@ package "moonbitstack/moonzip/laws"
 // Values
 pub fn clamp_window_bits(Int32) -> Int32
 
+pub fn deduct_quota(Int64, Int64) -> Int64
+
 pub fn remaining_stream_bytes(Int32, Int32) -> Int32
 
+pub fn seek_frame_covers(Int64, Int64, Int64) -> Bool
+
 pub fn valid_deflate_level(Int32) -> Bool
+
+pub fn within_ratio(Int64, Int64, Int64) -> Bool
+
+pub fn zip64_next_offset(Int64, Int64) -> Int64
 
 // Errors
 

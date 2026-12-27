@@ -1,0 +1,46 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonzip/seek"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonvar/slice",
+  "moonbitstack/moonzip",
+}
+
+// Values
+pub fn encode_bgzf(BytesView, frame_size? : Int32, level? : Int32) -> Bytes
+
+pub fn encode_zstd(BytesView, frame_size? : Int32, level? : Int32) -> Bytes
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FrameEntry {
+  comp_offset : Int64
+  comp_size : Int32
+  raw_offset : Int64
+  raw_size : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Kind {
+  SeekableZstd
+  Bgzf
+}
+
+pub struct SeekReader {
+  source : &@slice.ByteSource
+  kind : Kind
+  frames : Array[FrameEntry]
+  total_raw : Int64
+}
+pub fn SeekReader::frame_count(Self) -> Int32
+pub fn SeekReader::kind(Self) -> Kind
+pub fn SeekReader::length(Self) -> Int64
+pub fn SeekReader::open(&@slice.ByteSource) -> Self raise @moonzip.Refused
+pub fn SeekReader::read_at(Self, Int64, @slice.MutByteSlice) -> Int32 raise @moonzip.Refused
+
+// Type aliases
+
+// Traits

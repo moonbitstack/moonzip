@@ -10,7 +10,11 @@ pub let codec : Codec
 
 pub fn frame(BytesView, level? : Int32) -> Bytes
 
+pub fn frame_hc(BytesView, level? : Int32) -> Bytes
+
 pub fn lz4(BytesView, level? : Int32) -> Bytes
+
+pub fn lz4_hc(BytesView, level? : Int32, dict? : BytesView) -> Bytes
 
 pub fn unframe(BytesView, checksum? : Bool, limit? : Int32) -> Bytes raise @moonzip.Refused
 
@@ -30,11 +34,13 @@ type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(checksum? : Bool, limit? : Int32) -> Self
 pub fn Reader::push(Self, BytesView) -> Bytes raise @moonzip.Refused
+pub impl @moonzip.StreamDecompressor for Reader
 
 type Writer
 pub fn Writer::finish(Self) -> Bytes
 pub fn Writer::new(level? : Int32) -> Self
 pub fn Writer::push(Self, BytesView) -> Bytes
+pub impl @moonzip.StreamCompressor for Writer
 
 pub(all) struct Xxh32 {
   seed : UInt32

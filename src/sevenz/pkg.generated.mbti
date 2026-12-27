@@ -3,6 +3,7 @@ package "moonbitstack/moonzip/sevenz"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonvar/slice",
   "moonbitstack/moonzip",
 }
 
@@ -20,6 +21,16 @@ pub fn un7z_from(&RandomAccess, limit? : Int32) -> Array[Entry] raise @moonzip.R
 // Errors
 
 // Types and methods
+pub struct Archive {
+  source : &@slice.ByteSource
+  entries : Array[Entry]
+}
+pub fn Archive::entry(Self, String) -> Entry?
+pub fn Archive::length(Self) -> Int32
+pub fn Archive::names(Self) -> Array[String]
+pub fn Archive::open(&@slice.ByteSource, limit? : Int32) -> Self raise @moonzip.Refused
+pub fn Archive::source(Self) -> &@slice.ByteSource
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Entry {
   name : String

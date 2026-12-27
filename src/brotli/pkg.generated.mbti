@@ -24,11 +24,13 @@ type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(limit? : Int32) -> Self
 pub fn Reader::push(Self, BytesView) -> Bytes raise @moonzip.Refused
+pub impl @moonzip.StreamDecompressor for Reader
 
 type Writer
 pub fn Writer::finish(Self) -> Bytes
 pub fn Writer::new(window? : Int32, quality? : Int32) -> Self
 pub fn Writer::push(Self, BytesView) -> Bytes
+pub impl @moonzip.StreamCompressor for Writer
 
 // Type aliases
 

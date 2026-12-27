@@ -8,6 +8,8 @@ import {
 // Values
 pub let codec : Codec
 
+pub fn train_dict(ArrayView[BytesView], max_size? : Int32) -> Dict
+
 pub fn unzstd(BytesView, limit? : Int32) -> Bytes raise @moonzip.Refused
 
 pub fn zstd(BytesView, level? : Int32) -> Bytes
@@ -20,15 +22,29 @@ pub(all) struct Codec {
 pub impl @moonzip.Compressor for Codec
 pub impl @moonzip.Decompressor for Codec
 
+pub struct Dict {
+  id : UInt32
+  content : Bytes
+  raw_bytes : Bytes
+  offsets : Array[Int32]
+}
+pub fn Dict::content(Self) -> Bytes
+pub fn Dict::encode(Self) -> Bytes
+pub fn Dict::id(Self) -> UInt32
+pub fn Dict::parse(BytesView) -> Self raise @moonzip.Refused
+pub fn Dict::raw(BytesView, id? : UInt32) -> Self
+
 type Reader
 pub fn Reader::finish(Self) -> Bytes raise @moonzip.Refused
 pub fn Reader::new(checksum? : Bool, limit? : Int32) -> Self
 pub fn Reader::push(Self, BytesView) -> Bytes raise @moonzip.Refused
+pub impl @moonzip.StreamDecompressor for Reader
 
 type Writer
 pub fn Writer::finish(Self) -> Bytes
 pub fn Writer::new(level? : Int32) -> Self
 pub fn Writer::push(Self, BytesView) -> Bytes
+pub impl @moonzip.StreamCompressor for Writer
 
 // Type aliases
 

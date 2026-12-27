@@ -2,11 +2,15 @@
 // https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT
 //
 // A directory of whole files: a local header and the bytes for each, then a
-// central directory naming them all, then the end record. Stored and deflated
-// entries, which is everything in use.
+// central directory naming them all, then the end record. Built-in methods
+// include Store (0), Deflate (8), Bzip2 (12), LZMA (14), Zstd (93), and XZ (95).
 import {
   "moonbitstack/moonzip",
+  "moonbitstack/moonzip/bzip2",
   "moonbitstack/moonzip/deflate",
+  "moonbitstack/moonzip/lzma",
+  "moonbitstack/moonzip/xz",
+  "moonbitstack/moonzip/zstd",
   "moonbitstack/moonvar/slice",
   "moonbitlang/core/encoding/utf8",
 }
@@ -25,8 +29,6 @@ import {
   "moonbitstack/moonbase/base16",
   "moonbitlang/core/archive/zip" @szip,
 } for "test"
-
-// The standard library's zip, used by the tests as the other reference.
 
 options(
   "allow-experimental-packages": [ "moonbitlang/core/archive/zip" ],

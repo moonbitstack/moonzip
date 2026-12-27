@@ -12,6 +12,8 @@ pub fn aes_decrypt(BytesView, String, Int32) -> Bytes raise @moonzip.Refused
 
 pub fn aes_encrypt(BytesView, String, String, Int64, Int64, strength? : Int32) -> Bytes
 
+pub fn default_codec(Int32) -> &Codec?
+
 pub fn entry(BytesView, String, limit? : Int32, codecs? : ArrayView[&Codec], password? : String) -> Entry? raise @moonzip.Refused
 
 pub fn join(ArrayView[Bytes]) -> Bytes

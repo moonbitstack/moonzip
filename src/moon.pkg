@@ -4,6 +4,8 @@ import {
   "moonbitstack/mooncrypt/sum/adler32",
   "moonbitstack/mooncrypt/sum/crc32",
   "moonbitstack/moonglob",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonvar/slice",
   "moonbitstack/moonward",
 }
 

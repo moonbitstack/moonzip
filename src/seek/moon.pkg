@@ -1,0 +1,13 @@
+// Seekable multi-frame compressed streams: Zstd Seekable Format and BGZF.
+
+import {
+  "moonbitstack/moonvar/slice",
+  "moonbitstack/moonzip",
+  "moonbitstack/moonzip/gzip",
+  "moonbitstack/moonzip/zstd",
+}
+
+import {
+  "moonbitstack/moonvar/slice",
+  "moonbitstack/moonzip/seek",
+} for "test"
